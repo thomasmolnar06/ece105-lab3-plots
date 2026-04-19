@@ -153,7 +153,7 @@ def main():
     """Generate data, create sensor visualizations, and save the figure.
 
     The function generates synthetic sensor readings using a fixed seed,
-    creates a 1x3 subplot figure, draws the scatter, histogram, and
+    creates a 2x2 subplot figure, draws the scatter, histogram, and
     boxplot visualizations on the provided Axes objects, and saves the
     resulting figure to disk.
 
@@ -164,10 +164,10 @@ def main():
     """
     sensor_a, sensor_b, timestamps = generate_data(seed=7974)
 
-    fig, axes = plt.subplots(nrows=1, ncols=3, figsize=(18, 5))
-    plot_scatter(sensor_a, sensor_b, timestamps, axes[0])
-    plot_histogram(sensor_a, sensor_b, axes[1])
-    plot_boxplot(sensor_a, sensor_b, axes[2])
+    fig, axes = plt.subplots(nrows=2, ncols=2, figsize=(12, 10))
+    plot_scatter(sensor_a, sensor_b, timestamps, axes[0, 0])
+    plot_histogram(sensor_a, sensor_b, axes[0, 1])
+    plot_boxplot(sensor_a, sensor_b, axes[1, 0])
 
     fig.tight_layout()
     fig.savefig('sensor_analysis.png', dpi=150, bbox_inches='tight')

@@ -10,6 +10,7 @@ Usage
 """
 
 import numpy as np
+import matplotlib.pyplot as plt
 
 
 def generate_data(seed):
@@ -143,3 +144,36 @@ def plot_boxplot(sensor_a, sensor_b, ax):
     ax.legend()
     ax.grid(axis='y', alpha=0.6)
     return None
+
+# Create main() that generates data, creates a 1x3 subplot figure,
+# calls each plot function, adjusts layout, and saves as sensor_analysis.png
+# at 150 DPI with tight bounding box.
+
+def main():
+    """Generate data, create sensor visualizations, and save the figure.
+
+    The function generates synthetic sensor readings using a fixed seed,
+    creates a 1x3 subplot figure, draws the scatter, histogram, and
+    boxplot visualizations on the provided Axes objects, and saves the
+    resulting figure to disk.
+
+    Returns
+    -------
+    None
+        The function saves the figure to a PNG file and does not return a value.
+    """
+    sensor_a, sensor_b, timestamps = generate_data(seed=7974)
+
+    fig, axes = plt.subplots(nrows=1, ncols=3, figsize=(18, 5))
+    plot_scatter(sensor_a, sensor_b, timestamps, axes[0])
+    plot_histogram(sensor_a, sensor_b, axes[1])
+    plot_boxplot(sensor_a, sensor_b, axes[2])
+
+    fig.tight_layout()
+    fig.savefig('sensor_analysis.png', dpi=150, bbox_inches='tight')
+    plt.close(fig)
+    return None
+
+
+if __name__ == '__main__':
+    main()

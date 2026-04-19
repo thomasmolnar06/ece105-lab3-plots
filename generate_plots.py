@@ -9,6 +9,9 @@ Usage
     python generate_plots.py
 """
 
+import numpy as np
+
+
 def generate_data(seed):
     """Generate synthetic temperature sensor data.
 
@@ -35,3 +38,35 @@ def generate_data(seed):
 # Create a function generate_data(seed) that returns sensor_a, sensor_b,
 # and timestamps arrays with the same parameters as in the notebook.
 # Use NumPy-style docstring with Parameters and Returns sections.
+
+# Create plot_scatter(sensor_a, sensor_b, timestamps, ax) that draws
+# the scatter plot from the notebook onto the given Axes object.
+# NumPy-style docstring. Modifies ax in place, returns None.
+
+def plot_scatter(sensor_a, sensor_b, timestamps, ax):
+    """Draw the sensor scatter plot on an existing Axes object.
+
+    Parameters
+    ----------
+    sensor_a : numpy.ndarray
+        Sensor A temperature readings, shape (200,).
+    sensor_b : numpy.ndarray
+        Sensor B temperature readings, shape (200,).
+    timestamps : numpy.ndarray
+        Time values from 0 to 10 seconds, shape (200,).
+    ax : matplotlib.axes.Axes
+        Matplotlib Axes object to draw the scatter plot on.
+
+    Returns
+    -------
+    None
+        The function modifies the provided Axes object in place.
+    """
+    ax.scatter(timestamps, sensor_a, color='blue', label='Sensor A', alpha=0.7)
+    ax.scatter(timestamps, sensor_b, color='orange', label='Sensor B', alpha=0.7)
+    ax.set_title('Sensor Readings Over Time')
+    ax.set_xlabel('Time (s)')
+    ax.set_ylabel('Temperature (°C)')
+    ax.legend()
+    ax.grid(True)
+    return None
